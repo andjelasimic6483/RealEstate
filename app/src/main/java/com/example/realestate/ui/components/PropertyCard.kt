@@ -1,15 +1,9 @@
+
 package com.example.realestate.ui.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -30,6 +24,7 @@ import com.example.realestate.util.getDrawableId
 
 @Composable
 fun PropertyCard(item: Property) {
+
     val white = colorResource(R.color.white)
     val blue = colorResource(R.color.blue)
     val black = colorResource(R.color.black)
@@ -41,56 +36,97 @@ fun PropertyCard(item: Property) {
             .height(320.dp)
             .fillMaxWidth()
             .clip(RoundedCornerShape(30.dp))
-            .background(white),
+            .background(white)
     ) {
-        Box {
+
+
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(220.dp)
+        ) {
+
             Image(
                 painter = painterResource(getDrawableId(item.pickPath)),
                 contentDescription = item.title,
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .height(233.dp)
+                    .fillMaxSize()
                     .padding(12.dp)
                     .clip(RoundedCornerShape(30.dp)),
-                contentScale = ContentScale.Crop,
+                contentScale = ContentScale.Crop
             )
+
+
             Text(
                 text = "$${item.price}",
-                color = colorResource(R.color.white),
+                color = white,
                 fontWeight = FontWeight.Bold,
                 fontSize = 15.sp,
                 modifier = Modifier
-                    .padding(start = 28.dp, bottom = 28.dp)
                     .align(Alignment.BottomStart)
+                    .padding(start = 28.dp, bottom = 28.dp)
                     .clip(RoundedCornerShape(50.dp))
-                    .background(color = blue)
-                    .padding(horizontal = 16.dp, vertical = 6.dp),
+                    .background(blue)
+                    .padding(horizontal = 16.dp, vertical = 6.dp)
             )
-            Column(
+        }
+
+
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp)
+        ) {
+
+            Spacer(Modifier.height(2.dp))
+
+            Text(
+                text = item.title,
+                color = black,
+                fontWeight = FontWeight.Bold,
+                fontSize = 16.sp
+            )
+
+            Text(
+                text = item.address,
+                color = grey,
+                fontSize = 13.sp
+            )
+
+            Spacer(Modifier.height(10.dp))
+
+            // IKONICE I KARAKTERISTIKE
+            Row(
                 modifier = Modifier
-                    .clip(RoundedCornerShape(30.dp))
-                    .padding(horizontal = 16.dp),
+                    .fillMaxWidth()
+                    .padding(bottom = 8.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Spacer(Modifier.height(8.dp))
-                Text(
-                    text = item.title,
-                    color = black,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 16.sp,
+
+                MetaChip(
+                    R.drawable.bed,
+                    "${item.bed} Bed",
+                    Modifier.weight(1f)
                 )
-                Text(
-                    text = item.address,
-                    color = grey,
-                    fontSize = 13.sp,
+
+                MetaChip(
+                    R.drawable.bath,
+                    "${item.bath} Bath",
+                    Modifier.weight(1f)
                 )
-                Spacer(Modifier.height(8.dp))
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(bottom = 12.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
-                }
+
+                MetaChip(
+                    R.drawable.garage,
+                    "Car Garage",
+                    Modifier.weight(1f)
+                )
+
+                MetaChip(
+                    R.drawable.size,
+                    "${item.size} m²",
+                    Modifier.weight(1f)
+                )
             }
         }
     }
@@ -99,9 +135,10 @@ fun PropertyCard(item: Property) {
 @Preview(showBackground = true)
 @Composable
 fun PropertyCardPreview() {
+
     val property = Property(
         type = "Apartment",
-        title = "Luxury apartment",
+        title = "Luxury Apartment",
         address = "123 Main St, Anytown, USA",
         pickPath = "pic_1",
         price = 250000,
@@ -110,8 +147,9 @@ fun PropertyCardPreview() {
         size = 1200,
         isGarage = true,
         score = 4.5,
-        description = "A beautiful and spacious luxury",
+        description = "A beautiful and spacious luxury"
     )
+
     RealEstateTheme {
         PropertyCard(item = property)
     }
