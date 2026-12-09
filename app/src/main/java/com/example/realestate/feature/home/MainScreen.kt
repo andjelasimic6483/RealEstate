@@ -38,6 +38,7 @@ fun MainScreen(){
         item { SearchRow() }
         item { Spacer(Modifier.height(height = 16.dp)) }
         item { CategoriesRow() }
+        item {Spacer(Mofifier.height(height = 8.dp))}
         items(items) { property ->
             PropertyCard(property)
         }
